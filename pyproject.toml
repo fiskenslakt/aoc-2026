@@ -1,0 +1,16 @@
+[project]
+name = "aoc-2026"
+version = "0.1.0"
+description = "Advent of Code 2026"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "advent-of-code-data>=2.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pudb>=2026.1",
+    "ruff>=0.17.6",
+]
