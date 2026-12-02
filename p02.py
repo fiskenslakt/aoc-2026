@@ -1,44 +1,25 @@
-from aocd import data as program, submit
+from aocd import data as program
 
-from collections import deque
+ORDER = "roygbv"
+n = len(ORDER)
+graph = {
+    w1: {w2: ((j - i - 1) % n) + 1 for j, w2 in enumerate(ORDER)}
+    for i, w1 in enumerate(ORDER)
+}
 
-# import pudb;pu.db
+distance_1 = 0
+distance_2 = 0
 
-waypoints = deque("roygbv")
-distance = 0
-
+current_waypoint = "r"
 for p in program:
-    steps = 1
-    waypoints.rotate(-1)
-    while True:
-        if waypoints[0] == p:
-            distance += steps
-            break
-        else:
-            waypoints.rotate(-1)
-            steps += 1
+    distance_1 += graph[current_waypoint][p]
+    current_waypoint = p
 
-print("Part 1:", distance)
-# submit(distance)
+rearranged_program = sorted(program, key=lambda w: graph["r"][w], reverse=True)
+current_waypoint = "r"
+for p in rearranged_program:
+    distance_2 += graph[current_waypoint][p]
+    current_waypoint = p
 
-def x(y):
-    D = {"r":6, "o":1, "y": 2, "g":3, "b":4, "v":5}
-    return D[y]
-
-new_program = sorted(program, key=x, reverse=True)
-
-waypoints = deque("roygbv")
-distance = 0
-
-for p in new_program:
-    steps = 1
-    waypoints.rotate(-1)
-    while True:
-        if waypoints[0] == p:
-            distance += steps
-            break
-        else:
-            waypoints.rotate(-1)
-            steps += 1
-
-submit(distance)
+print("Part 1", distance_1)
+print("Part 2", distance_2)
