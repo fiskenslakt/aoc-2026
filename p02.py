@@ -21,5 +21,5 @@ for p in rearranged_program:
     distance_2 += graph[current_waypoint][p]
     current_waypoint = p
 
-print("Part 1", distance_1)
-print("Part 2", distance_2)
+print("Part 1:", distance_1)
+print("Part 2:", distance_2)
