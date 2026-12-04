@@ -1,4 +1,4 @@
-from itertools import batched, count, zip_longest
+from itertools import batched, zip_longest
 
 from aocd import data
 
@@ -8,7 +8,7 @@ barcodes.append(giant_barcode)
 required_instructions = []
 
 for barcode in barcodes:
-    for i in count(start=1):
+    for i in range(1, len(barcode) + 1):
         for batch in zip_longest(*batched(barcode, i), fillvalue="?"):
             if len(set(filter(lambda bar: bar != "?", batch))) > 1:
                 break
