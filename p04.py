@@ -10,7 +10,7 @@ required_instructions = []
 for barcode in barcodes:
     for i in range(1, len(barcode) + 1):
         for batch in zip_longest(*batched(barcode, i), fillvalue="?"):
-            if len(set(filter(lambda bar: bar != "?", batch))) > 1:
+            if len({c for c in batch if c != "?"}) > 1:
                 break
         else:
             required_instructions.append(i)
