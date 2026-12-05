@@ -1,11 +1,8 @@
 import re
+from collections import defaultdict, deque
 from itertools import product
-from collections import defaultdict
 
 from aocd import data
-
-# data = """[9] [*9] [/2] [1->9] [oct] [bksp]
-# """
 
 
 def microwave(*pushed_buttons, display=0):
@@ -39,19 +36,6 @@ def microwave(*pushed_buttons, display=0):
     return display
 
 
-# def dfs(display=0, numbers=None):
-#     if numbers is None:
-#         numbers = defaultdict(set)
-
-#     for button in buttons:
-#         new_display = microwave(button, display=display)
-#         if button not in numbers[display]:
-#             numbers[display].add(button)
-#             dfs(display=new_display, numbers=numbers)
-
-#     return numbers
-
-
 buttons = re.findall(r"\[(.+?)\]", data)
 
 numbers = set()
@@ -62,11 +46,6 @@ for presses in range(1, 4):
         numbers.add(display)
 
 print("Part 1:", sum(numbers))
-# print(sorted(numbers))
-# import pudb;pu.db
-# numbers = dfs()
-
-from collections import deque
 
 queue = deque([0])
 seen = defaultdict(set)
@@ -86,5 +65,3 @@ while queue:
         queue.append(new_display)
 
 print("Part 2:", sum(seen.keys()))
-# print("Part 2:", sum(numbers))
-# print(sorted(numbers))
